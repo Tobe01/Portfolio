@@ -945,8 +945,8 @@ function SpeakingSection({
                     cursor: selectedEventHasVideos ? "pointer" : "not-allowed",
                     opacity: selectedEventHasVideos ? 1 : 0.62,
                     width: "fit-content",
-                    background: "white",
-                    color: "black",
+                    background: "var(--color-bg-soft)",
+                    color: "var(--color-text)",
                   }}
                   type="button"
                 >
@@ -965,7 +965,7 @@ function SpeakingSection({
                   role="dialog"
                   style={{
                     alignItems: "center",
-                    background: "rgba(0, 0, 0, 0.58)",
+                    background: "var(--color-overlay)",
                     borderRadius: "var(--radius-md)",
                     display: "grid",
                     inset: 0,

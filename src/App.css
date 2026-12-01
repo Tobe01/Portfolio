@@ -516,7 +516,7 @@ main {
 .skills-button button {
   display: flex;
   background-color: var(--color-bg-soft);
-  border: 1px solid grey;
+  border: 1px solid var(--color-border);
   color: var(--color-text);
   align-items: center;
   text-align: center;
@@ -591,7 +591,7 @@ main {
   position: relative;
   height: 17rem;
   border-radius: var(--radius-lg);
-  background: #0e0e0e;
+  background: var(--color-media);
   overflow: hidden;
 }
 
@@ -620,7 +620,7 @@ main {
   background: linear-gradient(
     180deg,
     rgba(0, 0, 0, 0) 0%,
-    rgba(0, 0, 0, 0.78) 100%
+    var(--color-media-overlay) 100%
   );
   pointer-events: none;
 }
@@ -635,7 +635,7 @@ main {
   align-items: flex-end;
   justify-content: space-between;
   gap: var(--space-3);
-  color: #fff;
+  color: var(--color-media-text);
   pointer-events: none;
 }
 
@@ -661,7 +661,7 @@ main {
 
 .project-card__titles p {
   -webkit-line-clamp: 1;
-  color: #e9e9e9;
+  color: var(--color-media-muted);
   font-size: 0.9rem;
   line-height: 1.3;
 }
@@ -670,11 +670,11 @@ main {
   flex-shrink: 0;
   min-height: 2.6rem;
   padding-inline: 1.1rem;
-  border: 1px solid rgba(255, 255, 255, 0.28);
+  border: 1px solid var(--color-media-border);
   border-radius: 999px;
   background: rgba(0, 0, 0, 0.35);
   backdrop-filter: blur(6px);
-  color: #fff;
+  color: var(--color-media-text);
   font-weight: 500;
   cursor: pointer;
   pointer-events: auto;
@@ -685,7 +685,7 @@ main {
 
 .project-card__cta:hover {
   transform: translateY(-1px);
-  border-color: rgba(255, 255, 255, 0.6);
+  border-color: var(--color-media-text);
 }
 
 .project-card__toggle {
@@ -760,7 +760,7 @@ main {
 
 .work-card:hover{
   /* transform: translateY(-3px); */
-  box-shadow: 0 4px 12px 0 rgba(231, 230, 230, 0.1);
+  box-shadow: 0 4px 12px 0 var(--color-shadow);
   border-radius: var(--radius-xl);
 }
 
@@ -1000,7 +1000,7 @@ main {
   display: grid;
   place-items: center;
   padding: 1.25rem;
-  background: rgba(0, 0, 0, 0.7);
+  background: var(--color-overlay);
   animation: modal-backdrop-enter 220ms ease;
 }
 
@@ -1012,7 +1012,7 @@ main {
   scrollbar-width: none;
   border-radius: var(--radius-lg);
   border: 1px solid var(--color-border);
-  background: var(--color-bg);
+  background: var(--color-surface-elevated);
   box-shadow: 0 26px 46px -30px var(--color-shadow);
   padding: var(--modal-padding);
   position: relative;
