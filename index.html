@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="boot-pending">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/src/assets/tobe.webp" />
@@ -23,9 +23,135 @@
       content="Portfolio showcasing production-ready frontend projects, articles, and community work."
     />
     <title>Tobechi Duru | Top-rated Software Engineer (Mobile & Web)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      try {
+        const savedTheme = localStorage.getItem('portfolio-theme')
+        const initialTheme =
+          savedTheme === 'light' || savedTheme === 'dark'
+            ? savedTheme
+            : window.matchMedia('(prefers-color-scheme: dark)').matches
+              ? 'dark'
+              : 'light'
+        document.documentElement.dataset.theme = initialTheme
+      } catch {
+        document.documentElement.dataset.theme = 'dark'
+      }
+    </script>
+    <style>
+      html.boot-pending,
+      html.boot-pending body,
+      html.boot-pending #root {
+        min-height: 100%;
+        background-color: #0f0f0f !important;
+      }
+      #app-loader {
+        position: fixed;
+        inset: 0;
+        width: 100vw;
+        height: 100vh;
+        height: 100dvh;
+        z-index: 9999;
+        display: grid;
+        place-items: center;
+        background-color: var(--color-bg) !important;
+        color: var(--color-text, #f5f5f5);
+        font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+        transform: translateY(0);
+        transition: transform 720ms cubic-bezier(0.76, 0, 0.24, 1);
+        will-change: transform;
+      }
+      #app-loader__content {
+        width: min(calc(100% - 2rem), 20rem);
+        display: grid;
+        justify-items: center;
+        text-align: center;
+        transform: translateY(-0.25rem);
+      }
+      #app-loader__name {
+        margin: 0;
+        font: 500 clamp(1.15rem, 3.5vw, 1.5rem)/1.2 'Bricolage Grotesque',
+          system-ui, sans-serif;
+        letter-spacing: -0.035em;
+      }
+      #app-loader__label {
+        margin: 0.35rem 0 0;
+        color: var(--color-text-muted, #b6b6b6);
+        font: 600 0.7rem/1.2 'Bricolage Grotesque', system-ui, sans-serif;
+        letter-spacing: 0.2em;
+      }
+      #app-loader__track {
+        width: min(12rem, 64vw);
+        height: 0.25rem;
+        overflow: hidden;
+        margin-top: 1.8rem;
+        border-radius: 999px;
+        background: var(--color-border, #2b2b2b);
+      }
+      #app-loader__progress {
+        width: 0;
+        height: 100%;
+        border-radius: inherit;
+        background: var(--color-focus, #d6d6d6);
+        animation: loader-progress 3s cubic-bezier(0.3, 0, 0.4, 1) forwards;
+        transition: width 320ms ease;
+      }
+      html.boot-ready #app-loader {
+        transform: translateY(-100%);
+        pointer-events: none;
+      }
+      html.boot-ready #app-loader__progress {
+        width: 100%;
+        animation: none;
+      }
+      html.boot-pending #root {
+        visibility: hidden;
+        opacity: 0;
+        transform: translateY(0.5rem);
+      }
+      html.boot-ready #root {
+        visibility: visible;
+        opacity: 1;
+        transform: translateY(0);
+        transition: opacity 680ms ease 100ms, transform 680ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      @keyframes loader-progress {
+        0% { width: 0; }
+        20% { width: 72%; }
+        100% { width: 92%; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #app-loader,
+        html.boot-ready #root {
+          transition: none;
+        }
+        html.boot-ready #app-loader {
+          transform: none;
+        }
+        #app-loader__progress {
+          width: 64%;
+          animation: none;
+        }
+        html.boot-ready #app-loader__progress {
+          width: 100%;
+        }
+      }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="app-loader" role="status" aria-label="Loading Tobechi Duru portfolio">
+      <div id="app-loader__content">
+        <p id="app-loader__name">Tobechi Duru</p>
+        <p id="app-loader__label">PORTFOLIO</p>
+        <div id="app-loader__track" aria-hidden="true"><div id="app-loader__progress"></div></div>
+      </div>
+    </div>
+    <div id="root" inert></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

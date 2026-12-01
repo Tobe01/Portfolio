@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import speakingItems from "../../data/speaking";
+import profile from "../../data/profile";
 import Container from "../layout/Container";
 import useScrollEdges from "../../hooks/useScrollEdges";
 import Icon from "../ui/Icon";
@@ -182,9 +183,9 @@ const getEmbedVideoUrl = (source) => {
 };
 
 function SpeakingSection({
-  description = "Talks and community sessions focused on practical frontend architecture, product craft, and scalable UI systems.",
+  description = profile.pageHeaders.speaking.description,
   id = "speaking",
-  title = "Speaking & Community",
+  title = profile.pageHeaders.speaking.title,
 }) {
   const sliderViewportRef = useRef(null);
   const { canScrollBack, canScrollForward } = useScrollEdges(sliderViewportRef);
@@ -766,7 +767,7 @@ function SpeakingSection({
                         <>
                           <button
                             aria-label="Show previous event image"
-                            className={`slider-arrow slider-arrow--prev${canScrollBack ? "" : " is-hidden"}`}
+                            className="slider-arrow"
                             onClick={showPreviousImage}
                             style={{
                               backdropFilter: "blur(6px)",

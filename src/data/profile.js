@@ -45,19 +45,19 @@ const profile = {
   },
   pageHeaders: {
     projects: {
-      title: 'Projects',
+      title: 'Contributions & Projects',
       description:
-        'Selected frontend projects with production constraints, technical challenges, and measurable outcomes.',
+        "A selection of products, projects, and applications I've contributed to and built, highlighting my role, technical decisions, constraints, and delivery outcomes.",
     },
     articles: {
-      title: 'Articles',
-      description:
-        'Writing focused on scalable React architecture, frontend platform patterns, and practical accessibility.',
+      title: 'Technical Articles',
+      description:'Recent articles focused on scalable engineering architecture, frontend platform patterns, and practical accessibility.',
+      viewAllUrl: 'https://tobechiduru.hashnode.dev',
     },
     speaking: {
       title: 'Speaking & Community',
       description:
-        'Talks, workshops, and community initiatives around frontend engineering quality.',
+        'Talks and community sessions focused on practical frontend architecture, product craft, and scalable UI systems.',
     },
   },
     navigation: [

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 
-function useScrollEdges(viewportRef) {
+function useScrollEdges(viewportRef, contentKey) {
   const [canScrollBack, setCanScrollBack] = useState(false)
   const [canScrollForward, setCanScrollForward] = useState(false)
 
@@ -28,7 +28,7 @@ function useScrollEdges(viewportRef) {
       viewport.removeEventListener('scroll', updateEdges)
       resizeObserver.disconnect()
     }
-  }, [viewportRef])
+   }, [viewportRef, contentKey])
 
   return { canScrollBack, canScrollForward }
 }

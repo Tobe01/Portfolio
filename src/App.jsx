@@ -2,7 +2,7 @@ import { ToastContainer } from 'react-toastify'
 import { Route, Routes } from 'react-router-dom'
 import SiteLayout from './components/layout/SiteLayout'
 import ScrollToHash from './routes/ScrollToHash'
-import CookieConsent from './components/ui/CookieConsent'
+import InitialPageReveal from './components/ui/InitialPageReveal'
 import useTheme from './hooks/useTheme'
 import HomePage from './pages/HomePage'
 import ProjectsPage from './pages/ProjectsPage'
@@ -17,6 +17,7 @@ function App() {
 
   return (
     <>
+      <InitialPageReveal />
       <ScrollToHash />
       <Routes>
         <Route
@@ -24,8 +25,8 @@ function App() {
         >
           <Route element={<HomePage />} path="/" />
           <Route element={<ProjectsPage />} path="/projects" />
-          <Route element={<ArticlesPage />} path="/articles" />
           <Route element={<SpeakingPage />} path="/speaking" />
+          <Route element={<ArticlesPage />} path="/articles" />
           <Route element={<ResumePage />} path="/resume" />
           <Route element={<NotFoundPage />} path="*" />
         </Route>
@@ -41,7 +42,6 @@ function App() {
         theme={theme === 'dark' ? 'dark' : 'light'}
         toastClassName="app-toast"
       />
-      <CookieConsent />
     </>
   )
 }

@@ -14,8 +14,8 @@ function HomePage() {
       <AboutSection />
       <SkillsSection />
       <ProjectsSection />
-      <ArticlesSection />
       <SpeakingSection />
+      <ArticlesSection />
       <CertificatesSection />
       <ContactSection />
     </>

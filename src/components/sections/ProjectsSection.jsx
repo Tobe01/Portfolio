@@ -1,31 +1,46 @@
 import { useMemo, useRef, useState } from "react";
+import professionalWork, { getValidCtas } from "../../data/professionalWork";
 import projects from "../../data/projects";
+import profile from "../../data/profile";
 import useScrollEdges from "../../hooks/useScrollEdges";
 import Container from "../layout/Container";
 import Chip from "../ui/Chip";
 import Icon from "../ui/Icon";
 import Modal from "../ui/Modal";
 import Reveal from "../ui/Reveal";
+import ProfessionalWorkCard from "./ProfessionalWorkCard";
 
-const IMAGE_FALLBACK = "/images/image-fallback.svg";
+const PROJECT_TABS = [
+  {
+    id: "professional",
+    items: professionalWork,
+    label: "Professional Contributions",
+  },
+  { id: "personal", items: projects, label: "Personal Projects" },
+];
 
 function ProjectsSection({
-  description = "Selected projects with ownership details, constraints, and delivery outcomes.",
+  description = profile.pageHeaders.projects.description,
   id = "projects",
-  title = "Projects",
+  title = profile.pageHeaders.projects.title,
 }) {
-  const [activeProjectId, setActiveProjectId] = useState(
-    projects[0]?.id ?? null,
-  );
+  const [activeTabId, setActiveTabId] = useState(PROJECT_TABS[0].id);
+  const [activeProjectId, setActiveProjectId] = useState(null);
   const [isProjectModalOpen, setIsProjectModalOpen] = useState(false);
   const projectsViewportRef = useRef(null);
-  const { canScrollBack, canScrollForward } = useScrollEdges(projectsViewportRef);
+  const { canScrollBack, canScrollForward } = useScrollEdges(
+    projectsViewportRef,
+    activeTabId,
+  );
+
+  const activeTab = PROJECT_TABS.find((tab) => tab.id === activeTabId);
+  const activeItems = activeTab.items;
 
   const activeProject = useMemo(
     () =>
-      projects.find((project) => project.id === activeProjectId) ??
-      projects[0] ??
-      null,
+      PROJECT_TABS.flatMap((tab) => tab.items).find(
+        (project) => project.id === activeProjectId,
+      ) ?? null,
     [activeProjectId],
   );
 
@@ -36,13 +51,26 @@ function ProjectsSection({
   const modalTitleId = activeProject
     ? `${activeProject.id}-modal-title`
     : undefined;
-  const projectLinks = activeProject?.links ?? {};
+  const projectCtas = getValidCtas(activeProject?.ctas);
   const projectStack = activeProject?.stack ?? [];
+  const projectContributions = activeProject?.contributions ?? [];
   const projectChallenges = activeProject?.challenges ?? [];
+  const showDevelopmentNote =
+    !projectCtas.length && !professionalWork.includes(activeProject);
+  const hasModalActions = Boolean(projectCtas.length || showDevelopmentNote);
 
   const openProjectModal = (projectId) => {
     setActiveProjectId(projectId);
     setIsProjectModalOpen(true);
+  };
+
+  const selectTab = (tabId) => {
+    if (tabId === activeTabId) {
+      return;
+    }
+
+    setActiveTabId(tabId);
+    projectsViewportRef.current?.scrollTo({ left: 0 });
   };
 
   const scrollProjects = (direction) => {
@@ -63,11 +91,25 @@ function ProjectsSection({
           <p className="section-description">{description}</p>
         </Reveal>
 
-        {projects.length ? (
+        <Reveal as="div" className="projects-tabs" delay={30}>
+          {PROJECT_TABS.map((tab) => (
+            <button
+              aria-pressed={tab.id === activeTabId}
+              className={`button ${tab.id === activeTabId ? "button--primary" : "button--secondary"}`}
+              key={tab.id}
+              onClick={() => selectTab(tab.id)}
+              type="button"
+            >
+              {tab.label}
+            </button>
+          ))}
+        </Reveal>
+
+        {activeItems.length ? (
           <Reveal as="div" className="projects-row" delay={50}>
             <button
               aria-label="Previous projects"
-              className={`slider-arrow slider-arrow--prev projects-row__arrow projects-row__arrow--prev${canScrollBack ? "" : " is-hidden"}`}
+               className={`slider-arrow slider-arrow--prev projects-row__arrow projects-row__arrow--prev${canScrollBack ? "" : " is-hidden"}`}
               onClick={() => scrollProjects(-1)}
               type="button"
             >
@@ -81,54 +123,12 @@ function ProjectsSection({
               ref={projectsViewportRef}
             >
               <div className="projects-row__track">
-                {projects.map((project) => (
-                  <article className="project-card" key={project.id}>
-                    <div className="project-card__media">
-                      <button
-                        aria-label={`Open project details for ${project.name}`}
-                        className="project-card__image-button"
-                        onClick={() => openProjectModal(project.id)}
-                        type="button"
-                      >
-                        <img
-                          alt={`${project.name} project cover`}
-                          loading="lazy"
-                          onError={(event) => {
-                            event.currentTarget.src = IMAGE_FALLBACK;
-                          }}
-                          src={
-                            project.coverImage ||
-                            project.images?.[0] ||
-                            IMAGE_FALLBACK
-                          }
-                        />
-                        <span className="project-card__overlay" />
-                      </button>
-
-                      <div className="project-card__caption">
-                        <div className="project-card__titles">
-                          <h3>{project.name}</h3>
-                          <p>{project.tagline}</p>
-                        </div>
-                        <button
-                          aria-label={`Open project details for ${project.name}`}
-                          className="project-card__cta"
-                          onClick={() => openProjectModal(project.id)}
-                          type="button"
-                        >
-                          {project.cta}
-                        </button>
-                      </div>
-                    </div>
-
-                    <button
-                      aria-haspopup="dialog"
-                      aria-label={`Open project details for ${project.name}`}
-                      className="project-card__toggle"
-                      onClick={() => openProjectModal(project.id)}
-                      type="button"
-                    />
-                  </article>
+                {activeItems.map((item) => (
+                  <ProfessionalWorkCard
+                    item={item}
+                    key={item.id}
+                    onOpen={openProjectModal}
+                  />
                 ))}
               </div>
             </div>
@@ -158,7 +158,9 @@ function ProjectsSection({
           <div className="project-modal">
             <header className="project-modal__header">
               <h3 id={modalTitleId}>{activeProject.name}</h3>
-              <p className="project-modal__tagline">{activeProject.tagline}</p>
+              <p className="project-modal__tagline">
+                {activeProject.description}
+              </p>
             </header>
 
             <p>{activeProject.longDescription}</p>
@@ -167,6 +169,17 @@ function ProjectsSection({
               <h4>My involvement</h4>
               <p>{activeProject.involvement}</p>
             </section>
+
+            {projectContributions.length ? (
+              <section className="project-modal__section">
+                <h4>Key contributions</h4>
+                <ul className="project-modal__list">
+                  {projectContributions.map((contribution) => (
+                    <li key={contribution}>{contribution}</li>
+                  ))}
+                </ul>
+              </section>
+            ) : null}
 
             <section className="project-modal__section">
               <h4>Stack</h4>
@@ -186,35 +199,27 @@ function ProjectsSection({
               </ul>
             </section>
 
-            <div className="project-modal__actions">
-              {projectLinks.liveUrl ? (
-                <a
-                  className="button button--primary"
-                  href={projectLinks.liveUrl}
-                  rel="noreferrer"
-                  target="_blank"
-                >
-                  View Live
-                </a>
-              ) : null}
+            {hasModalActions ? (
+              <div className="project-modal__actions">
+                {projectCtas.map((cta) => (
+                  <a
+                    className="button button--secondary"
+                    href={cta.url}
+                    key={cta.url}
+                    rel="noreferrer"
+                    target="_blank"
+                  >
+                    {cta.label}
+                  </a>
+                ))}
 
-              {projectLinks.repoUrl ? (
-                <a
-                  className="button button--secondary"
-                  href={projectLinks.repoUrl}
-                  rel="noreferrer"
-                  target="_blank"
-                >
-                  View Repo
-                </a>
-              ) : null}
-
-              {!projectLinks.liveUrl && !projectLinks.repoUrl ? (
-                <p className="section-muted">
-                  Development in progress (75%). Not yet production-ready.
-                </p>
-              ) : null}
-            </div>
+                {showDevelopmentNote ? (
+                  <p className="section-muted">
+                    Development in progress (75%). Not yet production-ready.
+                  </p>
+                ) : null}
+              </div>
+            ) : null}
           </div>
         ) : null}
       </Modal>

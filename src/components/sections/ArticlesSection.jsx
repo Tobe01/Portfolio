@@ -1,15 +1,10 @@
-import { A11y, EffectCoverflow, Keyboard, Navigation, Pagination } from 'swiper/modules'
-import { Swiper, SwiperSlide } from 'swiper/react'
+import { useRef } from 'react'
 import articles from '../../data/articles'
+import profile from '../../data/profile'
+import useScrollEdges from '../../hooks/useScrollEdges'
 import Container from '../layout/Container'
+import Icon from '../ui/Icon'
 import Reveal from '../ui/Reveal'
-import 'swiper/css'
-import 'swiper/css/a11y'
-import 'swiper/css/effect-coverflow'
-import 'swiper/css/navigation'
-import 'swiper/css/pagination'
-
-const IMAGE_FALLBACK = '/images/image-fallback.svg'
 
 const formatPublishedDate = (dateValue) =>
   new Intl.DateTimeFormat('en-US', {
@@ -19,82 +14,88 @@ const formatPublishedDate = (dateValue) =>
   }).format(new Date(dateValue))
 
 function ArticlesSection({
-  description = 'Recent articles focused on scalable engineering architecture, frontend platform patterns, and practical accessibility.',
-  id = 'articles',
-  title = 'Articles',
+  description = profile.pageHeaders.articles.description,
+  id = 'article',
+  title = profile.pageHeaders.articles.title,
 }) {
+  const sliderViewportRef = useRef(null)
+  const { canScrollBack, canScrollForward } = useScrollEdges(sliderViewportRef)
+
+  const moveSlider = (direction) => {
+    if (!sliderViewportRef.current) {
+      return
+    }
+
+    const prefersReducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches
+
+    const nextOffset = Math.max(sliderViewportRef.current.clientWidth * 0.66, 280)
+    sliderViewportRef.current.scrollBy({
+      behavior: prefersReducedMotion ? 'auto' : 'smooth',
+      left: nextOffset * direction,
+    })
+  }
+
   return (
     <section className="section" id={id}>
       <Container>
-        <Reveal as="div" className="section-heading">
-          <p className="section-eyebrow">Latest</p>
-          <h2>{title}</h2>
-          <p className="section-description">{description}</p>
-        </Reveal>
+        <div className="articles-header">
+          <Reveal as="div" className="section-heading">
+            <h2>{title}</h2>
+            <p className="section-description">{description}</p>
+          </Reveal>
+
+          <Reveal as="div" className="articles-header__action" delay={40}>
+            <a
+              className="button button--secondary"
+              href={profile.pageHeaders.articles.viewAllUrl}
+            >
+              View all <Icon name="arrow-right" size={14} />
+            </a>
+          </Reveal>
+        </div>
 
         {articles.length ? (
-          <Reveal as="div" className="slider-wrap slider-wrap--articles-3d" delay={60}>
-            <Swiper
-              centeredSlides
-              className="articles-swiper articles-swiper--coverflow"
-              coverflowEffect={{
-                depth: 160,
-                modifier: 1.1,
-                rotate: 28,
-                slideShadows: true,
-                stretch: 0,
-              }}
-              effect="coverflow"
-              grabCursor
-              keyboard={{ enabled: true }}
-              loop
-              modules={[EffectCoverflow, Navigation, Pagination, Keyboard, A11y]}
-              navigation
-              pagination={{ clickable: true }}
-              slidesPerView={1.1}
-              speed={650}
-              breakpoints={{
-                560: {
-                  slidesPerView: 1.4,
-                },
-                900: {
-                  slidesPerView: 1.9,
-                },
-                1200: {
-                  slidesPerView: 2.3,
-                },
-              }}
+          <Reveal as="div" className="row-slider row-slider--articles" delay={40}>
+            <button
+              aria-label="Previous articles"
+              className={`slider-arrow slider-arrow--prev${canScrollBack ? '' : ' is-hidden'}`}
+              onClick={() => moveSlider(-1)}
+              type="button"
             >
-              {articles.map((article) => (
-                <SwiperSlide key={article.id}>
-                  <div className="article-slide">
-                    <a
-                      className="article-card"
-                      href={article.url || 'https://example.com'}
-                      rel="noreferrer"
-                      target="_blank"
-                    >
-                      <img
-                        alt={`${article.title} banner`}
-                        className="article-card__image"
-                        loading="lazy"
-                        onError={(event) => {
-                          event.currentTarget.src = IMAGE_FALLBACK
-                        }}
-                        src={article.coverImage || IMAGE_FALLBACK}
-                      />
-                      <div className="article-card__body">
-                        <p className="article-card__date">
-                          {formatPublishedDate(article.publishedDate)}
-                        </p>
-                        <h3>{article.title}</h3>
-                        <p>{article.summary}</p>
-                      </div>
-                    </a>
-                  </div>
-                </SwiperSlide>
-              ))}
-            </Swiper>
+              <Icon name="arrow-left" size={16} />
+            </button>
+
+            <div
+              className="row-slider__viewport"
+              data-can-scroll-back={canScrollBack}
+              data-can-scroll-forward={canScrollForward}
+              ref={sliderViewportRef}
+            >
+              <div className="row-slider__track">
+                {articles.map((article) => (
+                  <a className="article-card" href={article.url} key={article.id}>
+                    <h3>{article.title}</h3>
+                    <p className="section-muted">{article.summary}</p>
+                    <p>{formatPublishedDate(article.publishedDate)}</p>
+                    <span className="speaking-card__action">
+                      <span>Read article</span>
+                      <Icon name="arrow-right" size={14} />
+                    </span>
+                  </a>
+                ))}
+              </div>
+            </div>
+
+            <button
+              aria-label="Next articles"
+              className={`slider-arrow slider-arrow--next${canScrollForward ? '' : ' is-hidden'}`}
+              onClick={() => moveSlider(1)}
+              type="button"
+            >
+              <Icon name="arrow-right" size={16} />
+            </button>
           </Reveal>
         ) : (
           <Reveal as="p" className="section-placeholder">
