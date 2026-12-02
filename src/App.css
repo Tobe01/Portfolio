@@ -541,6 +541,7 @@ main {
 
 .projects-row {
   position: relative;
+  margin-top: 10px;
 }
 
 .projects-row__viewport {
