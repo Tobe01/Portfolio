@@ -1,15 +1,10 @@
-import qnap from "../../public/images/projects/qnap.webp";
-import zee from "../../public/images/projects/zee.webp";
-import dee from "../../public/images/projects/dee.webp";
-import flow from "../../public/images/projects/flowapp.webp";
-
 const projects = [
   {
     id: "StockFlow",
     name: "StockFlow",
     description:
       "Order-driven inventory system for a restaurant (with real-world constraints)",
-    coverImage: flow,
+    coverImage: '',
     stack: [
       "React.js",
       "Tailwind CSS",
@@ -28,14 +23,17 @@ const projects = [
       "Modeling a multi-state order lifecycle (Pending → Preparing → Completed)",
       "Structuring the frontend to reflect real-world POS workflows instead of simple CRUD patterns",
     ],
-    ctas: [],
+    ctas: [
+      { label: 'Live Website', url: 'https://example.com/live' }, 
+      { label: 'GitHub', url: 'https://example.com/github' },
+    ],
   },
   {
     id: "Zayra Stores",
     name: "Zayra Stores",
     description:
       "Modern e-commerce storefront with a clean UI system, fast product discovery, and checkout-ready flows.",
-    coverImage: zee,
+    coverImage: '',
     stack: [
       "React",
       "JavaScript",
@@ -60,15 +58,15 @@ const projects = [
       "Managing loading, empty, and error states cleanly across data-driven UI while keeping UX snappy.",
     ],
     ctas: [
-      { label: "Live Website", url: "https://tobe-zayra-stores.vercel.app/" },
-      { label: "GitHub", url: "https://github.com/Tobe01/zayraStores" },
+      { label: 'Live Website', url: 'https://example.com/live' }, 
+      { label: 'GitHub', url: 'https://example.com/github' },
     ],
   },
   {
     id: "DevByte Developer Community Platform (DCP)",
     name: "DevByte Developer Community Platform (DCP)",
     description: "Scalable community MVP with real users, and admin tools.",
-    coverImage: dee,
+    coverImage: '',
     stack: [
       "React",
       "JavaScript",
@@ -99,14 +97,17 @@ const projects = [
       "Establishing PR review standards and maintaining repo consistency across multiple contributors.",
       "Handling authentication states and protected routes without creating brittle navigation edge cases.",
     ],
-    ctas: [],
+    ctas: [
+      { label: 'Live Website', url: 'https://example.com/live' }, 
+      { label: 'GitHub', url: 'https://example.com/github' },
+    ],
   },
   {
     id: "Expense Management App",
     name: "Expense Management App",
     description:
       "Type-safe personal finance tracker with income/expense flows, charts, and reliable activity feedback.",
-    coverImage: qnap,
+    coverImage: '',
     stack: [
       "React",
       "TypeScript",
@@ -129,8 +130,8 @@ const projects = [
       "Keeping UI feedback reliable across actions while avoiding duplicated toasts and inconsistent states.",
     ],
     ctas: [
-      { label: "Live Website", url: "https://tobe-quiknapp.vercel.app/" },
-      { label: "GitHub", url: "https://github.com/Tobe01/QuikNapp" },
+      { label: 'Live Website', url: 'https://example.com/live' }, 
+      { label: 'GitHub', url: 'https://example.com/github' },
     ],
   },
 ];
