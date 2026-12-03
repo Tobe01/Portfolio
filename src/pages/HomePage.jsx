@@ -1,6 +1,6 @@
 import AboutSection from '../components/sections/AboutSection'
 import ArticlesSection from '../components/sections/ArticlesSection'
-import CertificatesSection from '../components/sections/CertificatesSection'
+import CertificationsSection from '../components/sections/CertificationsSection'
 import ContactSection from '../components/sections/ContactSection'
 import HeroSection from '../components/sections/HeroSection'
 import ProjectsSection from '../components/sections/ProjectsSection'
@@ -16,7 +16,7 @@ function HomePage() {
       <ProjectsSection />
       <SpeakingSection />
       <ArticlesSection />
-      <CertificatesSection />
+      <CertificationsSection />
       <ContactSection />
     </>
   )

@@ -7,9 +7,9 @@ import Modal from "../ui/Modal";
 import Reveal from "../ui/Reveal";
 import loaderspin from "../../assets/svg-spinners--eclipse-half.svg";
 
-function CertificatesSection({
+function CertificationsSection({
   description = "Professional certifications and training highlighting technical expertise, continuous learning, and practical software engineering skills.",
-  title = "Certificates",
+  title = "Certifications",
 }) {
   const sliderViewportRef = useRef(null);
   const { canScrollBack, canScrollForward } = useScrollEdges(sliderViewportRef);
@@ -78,7 +78,7 @@ function CertificatesSection({
   };
 
   return (
-    <section className="section" id="certificates">
+    <section className="section" id="certifications">
       <Container>
         <Reveal as="div" className="section-heading">
           <h2>{title}</h2>
@@ -197,4 +197,4 @@ function CertificatesSection({
   );
 }
 
-export default CertificatesSection;
+export default CertificationsSection;

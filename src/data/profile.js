@@ -69,7 +69,7 @@ const profile = {
       children: [
         { id: 'skills', label: 'Skills', to: '/#skills' },
         { id: 'articles', label: 'Articles', to: '/articles' },
-        { id: 'certificates', label: 'Certificates', to: '/#certificates' },
+        { id: 'certifications', label: 'Certifications', to: '/#certifications' },
         { id: 'contact', label: 'Contact', to: '/#contact' },
       ],
     },
