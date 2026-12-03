@@ -1,111 +1,115 @@
-const HTTP_URL_PATTERN = /^https?:\/\//i
+const HTTP_URL_PATTERN = /^https?:\/\//i;
 
 export const getValidCtas = (ctas) =>
   (Array.isArray(ctas) ? ctas : []).filter(
     (cta) =>
       cta?.label &&
-      typeof cta.url === 'string' &&
+      typeof cta.url === "string" &&
       HTTP_URL_PATTERN.test(cta.url.trim()),
-  )
+  );
 
 const professionalWork = [
   {
-    id: 'project-alpha',
-    name: 'Project Alpha — Mobile App',
+    id: "Qashr Digital Banking App",
+    name: "Qashr Digital Banking App",
     description:
-      'Placeholder description for a cross-platform mobile app, summarising what the product does and the nature of my contribution.',
-    coverImage: '',
-    stack: ['React Native', 'TypeScript', 'REST APIs'],
+      "Building and refining Qashr’s digital banking experience across iOS and Android, spanning secure login, branded app experiences, money transfers, beneficiary management, savings, bill payments and Snap to Pay.",
+    coverImage: "",
+    stack: ["React Native", "TypeScript", "REST APIs"],
     longDescription:
-      'Placeholder overview for a cross-platform mobile application. Replace this text with a short summary of the product, who it serves, and the scope of the work delivered.',
+      "A cross-platform digital banking app bringing together everyday payments and financial services, including transfers, airtime and data purchases, utility bill payments, Snap Pay and referral rewards.",
     involvement:
-      'Placeholder role description covering responsibilities, ownership areas, and how the work was shared across the team.',
+      "Built and owned major customer-facing modules across the Qashr mobile app, taking features from implementation through integration into the wider banking experience. Worked across payments, transfers and rewards, with a focus on reliable, clear end-to-end user journeys.",
     contributions: [
-      'Placeholder contribution: built core user-facing features end to end.',
-      'Placeholder contribution: improved performance and reliability of key flows.',
-      'Placeholder contribution: supported store releases and post-launch fixes.',
+      "Built and owned the referral rewards system, delivering the customer-facing experience for participating in and engaging with Qashr’s referral program.",
+      "Developed airtime and data purchase flows, enabling customers to buy mobile top-ups through the app.",
+      "Built utility bill payment experiences for customers to access and complete supported bill-payment journeys.",
+      "Developed Snap Pay as a dedicated payment feature within the Qashr app.",
+      "Built and refined transfer flows, including destination selection and beneficiary selection.",
+      "Delivered updates across login, branded loading states and other core app experiences.",
     ],
     challenges: [
-      'Placeholder challenge: keeping a consistent experience across iOS and Android.',
-      'Placeholder challenge: balancing feature delivery with release stability.',
+      "Bringing multiple payment and utility modules together in one cohesive banking experience while keeping each journey clear to customers.",
+      "Maintaining consistency across transaction flows with different destinations, services and user decisions.",
+      "Integrating feature-level work into a live app while preserving the usability of established banking journeys.",
     ],
     ctas: [
-      { label: 'App Store', url: 'https://example.com/app-store' },
-      { label: 'Play Store', url: 'https://example.com/play-store' },
+      { label: "App Store", url: "https://example.com/app-store" },
+      { label: "Play Store", url: "https://example.com/play-store" },
     ],
   },
   {
-    id: 'project-beta',
-    name: 'Project Beta — Web Platform',
+    id: "Qashr Business Banking App",
+    name: "Qashr Business Banking App",
     description:
-      'Placeholder description for a web platform, highlighting the main workflows it supports and the part I played in building it.',
-    coverImage: '',
-    stack: ['React', 'TypeScript', 'Tailwind CSS', 'REST APIs'],
+      "Driving frontend and mobile development for Qashr Business, creating a digital banking platform for businesses to manage payments, transfers, beneficiaries and day-to-day financial operations.",
+    coverImage: "",
+    stack: ["React Native", "Expo", "TypeScript"],
     longDescription:
-      'Placeholder overview for a web platform used by a team of customers. Replace this text with a short summary of the product and its purpose.',
+      "A dedicated mobile banking product for business customers, with a frontend foundation for delivering business-focused financial workflows as the product evolves.",
     involvement:
-      'Placeholder role description for the web platform, including the areas of the frontend I owned.',
+      "Contributed to the mobile frontend foundation and business product experience, working with product and engineering stakeholders to shape the app’s direction and translate requirements into a maintainable mobile experience.",
     contributions: [
-      'Placeholder contribution: designed and built reusable interface components.',
-      'Placeholder contribution: integrated the frontend with backend services.',
-      'Placeholder contribution: reviewed code and maintained quality standards.',
+      "Contributed to the React Native and Expo foundation for the Qashr Business mobile app.",
+      "Worked with product and engineering stakeholders on the proposed business offering and product improvements.",
+      "Helped shape the mobile experience and frontend structure for a dedicated business-banking product.",
     ],
     challenges: [
-      'Placeholder challenge: keeping a large interface responsive and accessible.',
-      'Placeholder challenge: managing shared state across complex workflows.',
-    ],
-     ctas: [
-      { label: 'App Store', url: 'https://example.com/app-store' },
-      { label: 'Play Store', url: 'https://example.com/play-store' },
-    ],
-  },
-  {
-    id: 'project-gamma',
-    name: 'Project Gamma — Open Source Library',
-    description:
-      'Placeholder description for an open source contribution, covering what the library does and what I contributed to it.',
-    coverImage: '',
-    stack: ['TypeScript', 'Node.js', 'Jest'],
-    longDescription:
-      'Placeholder overview for an open source library. Replace this text with a short summary of what the project does and why it matters.',
-    involvement:
-      'Placeholder role description for the open source work, including the types of contributions made.',
-    contributions: [
-      'Placeholder contribution: implemented a new feature requested by the community.',
-      'Placeholder contribution: fixed bugs and expanded automated test coverage.',
-    ],
-    challenges: [
-      'Placeholder challenge: staying compatible with existing consumers of the API.',
-      'Placeholder challenge: documenting changes clearly for new contributors.',
-    ],
-     ctas: [
-      { label: 'App Store', url: 'https://example.com/app-store' },
-      { label: 'Play Store', url: 'https://example.com/play-store' },
-    ],
-  },
-  {
-    id: 'project-delta',
-    name: 'Project Delta — Internal Tool',
-    description:
-      'Placeholder description for an internal tool with no public links, summarising its purpose and my part in delivering it.',
-    coverImage: '',
-    stack: ['React', 'JavaScript', 'Node.js'],
-    longDescription:
-      'Placeholder overview for an internal tool that has no public listing. Replace this text with a short summary of the problem it solved for the team.',
-    involvement:
-      'Placeholder role description for the internal tool, including how requirements were gathered and delivered.',
-    contributions: [
-      'Placeholder contribution: built the main dashboard and reporting views.',
-      'Placeholder contribution: automated a manual process for the operations team.',
-    ],
-    challenges: [
-      'Placeholder challenge: shipping quickly while requirements were still changing.',
-      'Placeholder challenge: designing for users with very different needs.',
+      "Building a distinct business-banking experience while product requirements and workflows are evolving.",
+      "Creating a frontend foundation that can support future business features and workflows.",
     ],
     ctas: [
-      { label: 'Live Website', url: 'https://example.com/live' }, 
+      { label: "App Store", url: "https://example.com/app-store" },
+      { label: "Play Store", url: "https://example.com/play-store" },
     ],
   },
-]
+  {
+    id: "Glidaz",
+    name: "Glidaz",
+    description:
+      "Contributing to the development of Glidaz, a social platform connecting aviation professionals and enthusiasts through community discussions, shared content, and industry learning resources.",
+    coverImage: "",
+    stack: ["React Native", "TypeScript", "REST APIs"],
+    longDescription:
+      "A social platform for aviation professionals, students and enthusiasts, bringing together networking, aviation content, learning resources and community discussions.",
+    involvement:
+      "Contributed to the mobile experience for an aviation community product, supporting features that help users connect, share content and engage with aviation-focused resources.",
+    contributions: [
+      "Contributed to mobile features for connecting aviation professionals, students and enthusiasts.",
+      "Supported community content and discussion experiences centered on aviation.",
+      "Helped deliver a mobile product spanning professional networking, educational resources and aviation interests.",
+    ],
+    challenges: [
+      "Serving a diverse community, from aviation students and enthusiasts to working industry professionals.",
+      "Bringing networking, learning resources and community content together in a cohesive mobile experience.",
+    ],
+    ctas: [
+      { label: "App Store", url: "https://example.com/app-store" },
+      { label: "Play Store", url: "https://example.com/play-store" },
+    ],
+  },
+  {
+    id: "Qashr Marketing Website",
+    name: "Qashr Marketing Website",
+    description:
+      "Building and enhancing Qashr’s marketing website to showcase the platform, communicate its services and give prospective customers a clear path to explore Qashr.",
+    coverImage: "",
+    stack: ['Next.js', 'React', 'TypeScript'],
+    longDescription:
+      "Qashr’s public marketing website introduces the brand and its financial services, helping prospective customers understand the product and explore what Qashr offers.",
+    involvement:
+      "Owned the website end to end, building the public-facing experience from implementation through delivery.",
+    contributions: [
+      "Built and owned the Qashr marketing website end to end.",
+      "Developed pages that present Qashr’s brand and financial services to prospective customers.",
+      "Integrated the Tawk.to customer-support chat widget into the website.",
+    ],
+    challenges: [
+      "Translating Qashr’s product offering into a clear, cohesive public-facing web experience.",
+      "Integrating customer-support access while maintaining a consistent website experience.",
+    ],
+    ctas: [{ label: "Live Website", url: "https://example.com/live" }],
+  },
+];
 
-export default professionalWork
+export default professionalWork;
