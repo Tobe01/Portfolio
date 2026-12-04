@@ -1,7 +1,7 @@
 const projects = [
   {
     id: "StockFlow Web-App",
-    name: "StockFlow",
+    name: "StockFlow Web-App",
     description:
       "Order-driven inventory system for a restaurant (with real-world constraints)",
     coverImage: '',
@@ -104,7 +104,7 @@ const projects = [
   },
   {
     id: "Expense Management Web-App",
-    name: "Expense Management App",
+    name: "Expense Management Web-App",
     description:
       "Type-safe personal finance tracker with income/expense flows, charts, and reliable activity feedback.",
     coverImage: '',
