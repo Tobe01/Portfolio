@@ -64,8 +64,8 @@ const professionalWork = [
     ],
   },
   {
-    id: "Glidaz",
-    name: "Glidaz",
+    id: "Glidaz Mobile App",
+    name: "Glidaz Mobile App",
     description:
       "Contributing to the development of Glidaz, a social platform connecting aviation professionals and enthusiasts through community discussions, shared content, and industry learning resources.",
     coverImage: "",
