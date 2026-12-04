@@ -63,6 +63,38 @@ const projects = [
     ],
   },
   {
+    id: "Expense Management Web App",
+    name: "Expense Management Web App",
+    description:
+      "Type-safe personal finance tracker with income/expense flows, charts, and reliable activity feedback.",
+    coverImage: '',
+    stack: [
+      "React",
+      "TypeScript",
+      "Vite",
+      "React Hook Form",
+      "Zod",
+      "TanStack Query",
+      "Recharts",
+      "React Toastify",
+      "LocalStorage (persistence)",
+    ],
+    longDescription:
+      "A TypeScript-first expense tracker that lets users log income and expenses with structured metadata, then view summaries through charts and categorized breakdowns. The app emphasizes type safety, predictable state updates, and a clean UI that keeps financial entries readable and easy to audit. Toast notifications provide immediate feedback for create/edit actions, and the visualization layer turns raw transactions into actionable insights without overwhelming the interface.",
+    involvement:
+      "Designed the domain model for transactions, implemented type-safe UI and state handling, built the form and validation flow, and wired chart summaries with clean, predictable data transformations.",
+    challenges: [
+      "Designing a type-safe transaction model and ensuring transformations (totals, categories, time ranges) stay correct.",
+      "Building chart-friendly aggregations without performance issues as the dataset grows.",
+      "Preventing form edge cases (invalid amounts, empty fields, inconsistent categories) with strict validation.",
+      "Keeping UI feedback reliable across actions while avoiding duplicated toasts and inconsistent states.",
+    ],
+    ctas: [
+      { label: 'Live Website', url: 'https://example.com/live' }, 
+      { label: 'GitHub', url: 'https://example.com/github' },
+    ],
+  },
+  {
     id: "DevByte Developer Community Platform (DCP)",
     name: "DevByte Developer Community Platform (DCP)",
     description: "Scalable community MVP with real users, and admin tools.",
@@ -96,38 +128,6 @@ const projects = [
       "Avoiding UI regressions in profile and settings flows with multiple forms, uploads, and dynamic sections.",
       "Establishing PR review standards and maintaining repo consistency across multiple contributors.",
       "Handling authentication states and protected routes without creating brittle navigation edge cases.",
-    ],
-    ctas: [
-      { label: 'Live Website', url: 'https://example.com/live' }, 
-      { label: 'GitHub', url: 'https://example.com/github' },
-    ],
-  },
-  {
-    id: "Expense Management Web App",
-    name: "Expense Management Web App",
-    description:
-      "Type-safe personal finance tracker with income/expense flows, charts, and reliable activity feedback.",
-    coverImage: '',
-    stack: [
-      "React",
-      "TypeScript",
-      "Vite",
-      "React Hook Form",
-      "Zod",
-      "TanStack Query",
-      "Recharts",
-      "React Toastify",
-      "LocalStorage (persistence)",
-    ],
-    longDescription:
-      "A TypeScript-first expense tracker that lets users log income and expenses with structured metadata, then view summaries through charts and categorized breakdowns. The app emphasizes type safety, predictable state updates, and a clean UI that keeps financial entries readable and easy to audit. Toast notifications provide immediate feedback for create/edit actions, and the visualization layer turns raw transactions into actionable insights without overwhelming the interface.",
-    involvement:
-      "Designed the domain model for transactions, implemented type-safe UI and state handling, built the form and validation flow, and wired chart summaries with clean, predictable data transformations.",
-    challenges: [
-      "Designing a type-safe transaction model and ensuring transformations (totals, categories, time ranges) stay correct.",
-      "Building chart-friendly aggregations without performance issues as the dataset grows.",
-      "Preventing form edge cases (invalid amounts, empty fields, inconsistent categories) with strict validation.",
-      "Keeping UI feedback reliable across actions while avoiding duplicated toasts and inconsistent states.",
     ],
     ctas: [
       { label: 'Live Website', url: 'https://example.com/live' }, 
