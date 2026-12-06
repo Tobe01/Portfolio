@@ -107,6 +107,10 @@ main {
   gap: var(--space-2);
 }
 
+.site-header__resume {
+  display: none;
+}
+
 .theme-toggle,
 .menu-toggle,
 .slider-arrow,
@@ -318,8 +322,10 @@ main {
 
 .hero__inner {
   display: grid;
+  justify-items: center;
   gap: var(--space-3);
   max-width: 48rem;
+  text-align: center;
 }
 
 .hero__name {
@@ -345,6 +351,7 @@ main {
   margin-top: var(--space-4);
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: var(--space-3);
 }
 
@@ -353,6 +360,7 @@ main {
   margin-top: var(--space-2);
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: var(--space-2);
 }
 
@@ -373,6 +381,13 @@ main {
 .social-link:hover {
   transform: translateY(-1px);
   border-color: var(--color-text-muted);
+}
+
+.about-card {
+  padding: clamp(var(--space-5), 5vw, var(--space-7));
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-2xl);
+  background: var(--color-bg-secondary);
 }
 
 .about-grid {
@@ -758,7 +773,7 @@ main {
   animation-delay: 320ms;
 }
 
-.work-card:hover{
+.work-card:hover {
   /* transform: translateY(-3px); */
   box-shadow: 0 4px 12px 0 var(--color-shadow);
   border-radius: var(--radius-xl);
@@ -889,7 +904,7 @@ main {
     background-color var(--transition-fast);
 }
 
-.work-card__cta:hover{
+.work-card__cta:hover {
   transform: translateY(-1px);
   border-color: var(--color-text-muted);
 }
@@ -1466,7 +1481,7 @@ main {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .work-card {
+  .work-card {
     animation: none;
   }
 
@@ -1499,7 +1514,6 @@ main {
   .site-nav__dropdown li {
     transition: none;
   }
-
 }
 
 @media (max-width: 64rem) {
@@ -1535,6 +1549,10 @@ main {
   .site-nav {
     left: 0.75rem;
     right: 0.75rem;
+  }
+
+  .about-card {
+    border-radius: var(--radius-xl);
   }
 
   .project-card,
@@ -1574,8 +1592,23 @@ main {
 
 @media (min-width: 64rem) {
   .site-header__inner {
-    grid-template-columns: auto 1fr auto;
+    grid-template-columns: 1fr auto 1fr;
     gap: var(--space-5);
+  }
+
+  .site-header__controls {
+    gap: var(--space-3);
+  }
+
+  .site-header__resume {
+    display: inline-flex;
+    min-height: 2.4rem;
+    padding-inline: var(--space-4);
+    font-size: 0.9rem;
+  }
+
+  .site-nav__item--resume {
+    display: none;
   }
 
   .menu-toggle {
@@ -1591,13 +1624,12 @@ main {
     border: 0;
     box-shadow: none;
     padding: 0;
-    margin-left: auto;
   }
 
   .site-nav__list {
     flex-direction: row;
     flex-wrap: wrap;
-    justify-content: flex-end;
+    justify-content: center;
     gap: 0.2rem;
   }
 

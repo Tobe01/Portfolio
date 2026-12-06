@@ -9,6 +9,7 @@ const navItems = profile.navigation.flatMap((item) => [
   item,
   ...(item.children ?? []),
 ]);
+const resumeItem = profile.navigation.find((item) => item.id === "resume");
 
 function Header({ onToggleTheme, theme }) {
   const location = useLocation();
@@ -180,19 +181,6 @@ function Header({ onToggleTheme, theme }) {
           <span className="brand__text">{profile.role}</span>
         </Link>
 
-        <div className="site-header__controls">
-          <ThemeToggle onToggleTheme={onToggleTheme} theme={theme} />
-          <button
-            aria-expanded={isMenuOpen}
-            aria-label={isMenuOpen ? "Close menu" : "Open menu"}
-            className="menu-toggle"
-            onClick={() => setIsMenuOpen((currentValue) => !currentValue)}
-            type="button"
-          >
-            <Icon name={isMenuOpen ? "close" : "menu"} size={20} />
-          </button>
-        </div>
-
         <nav
           aria-label="Primary"
           className={["site-nav", isMenuOpen ? "is-open" : ""]
@@ -240,13 +228,41 @@ function Header({ onToggleTheme, theme }) {
                   </ul>
                 </li>
               ) : (
-                <li key={item.id}>
+                <li
+                  className={
+                    item === resumeItem ? "site-nav__item--resume" : undefined
+                  }
+                  key={item.id}
+                >
                   {renderNavLink(item, isRouteActive(item))}
                 </li>
               ),
             )}
           </ul>
         </nav>
+
+        <div className="site-header__controls">
+          {resumeItem ? (
+            <Link
+              aria-current={isRouteActive(resumeItem) ? "page" : undefined}
+              className="button button--primary site-header__resume"
+              onClick={closeMenus}
+              to={resumeItem.to}
+            >
+              {resumeItem.label}
+            </Link>
+          ) : null}
+          <ThemeToggle onToggleTheme={onToggleTheme} theme={theme} />
+          <button
+            aria-expanded={isMenuOpen}
+            aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+            className="menu-toggle"
+            onClick={() => setIsMenuOpen((currentValue) => !currentValue)}
+            type="button"
+          >
+            <Icon name={isMenuOpen ? "close" : "menu"} size={20} />
+          </button>
+        </div>
       </Container>
     </header>
   );
