@@ -1,0 +1,12 @@
+# Tobechi Duru
+
+> Top-rated software engineer with years of experience shipping React mobile and web applications from MVP to enterprise scale.
+
+## About
+- [About me](https://www.tobechiduru.com/#about): Background, skills, and experience.
+
+## Selected work
+- [Projects](https://www.tobechiduru.com/projects): A selection of products, projects, and applications I've contributed to and built, highlighting my role, technical decisions, constraints, and delivery outcomes.
+
+## Contact
+- [Contact](https://www.tobechiduru.com/#contact): I’m open to mobile and web software engineering opportunities where I can take end-to-end ownership of product experiences, push for high UI quality and performance, and build scalable component systems and patterns that keep teams shipping confidently as the product grows.
