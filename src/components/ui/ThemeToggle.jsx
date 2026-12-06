@@ -12,7 +12,7 @@ function ThemeToggle({ onToggleTheme, theme }) {
       type="button"
     >
       <Icon name={isDark ? 'sun' : 'moon'} size={18} />
-      <span className="theme-toggle__label">{isDark ? 'Light' : 'Dark'}</span>
+      {/* <span className="theme-toggle__label">{isDark ? 'Light' : 'Dark'}</span> */}
     </button>
   )
 }
