@@ -59,7 +59,7 @@ function HeroSection() {
             {hero.secondaryCta.label}
             <span
               aria-hidden="true"
-              className={`chevron-icon${isResumeModalOpen ? " is-open" : ""}`}
+              className={`chevron-icon${isResumeModalOpen ? ' is-open' : ''}`}
             />
           </Button>
         </Reveal>
