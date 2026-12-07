@@ -49,13 +49,6 @@ function Icon({ className = "", name, size = 20 }) {
           <path d="M9 6l6 6-6 6" />
         </svg>
       );
-    case "arrow-down":
-      return (
-        <svg aria-hidden="true" {...iconProps}>
-          <path d="M12 5v14" />
-          <path d="M6 13l6 6 6-6" />
-        </svg>
-      );
     case "external":
       return (
         <svg aria-hidden="true" {...iconProps}>

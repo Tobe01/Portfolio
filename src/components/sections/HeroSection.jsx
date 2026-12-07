@@ -56,8 +56,11 @@ function HeroSection() {
             {hero.primaryCta.label}
           </Button>
           <Button onClick={openResumeModal} variant="secondary">
-          <Icon name="arrow-down" size={16} />
             {hero.secondaryCta.label}
+            <span
+              aria-hidden="true"
+              className={`chevron-icon${isResumeModalOpen ? " is-open" : ""}`}
+            />
           </Button>
         </Reveal>
 
