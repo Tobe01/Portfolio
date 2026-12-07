@@ -2,10 +2,14 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.tobechiduru.com/</loc>
+  </url>
+  <url>
     <loc>https://www.tobechiduru.com/projects</loc>
+  </url>
+  <url>
     <loc>https://www.tobechiduru.com/speaking</loc>
-    <loc>https://www.tobechiduru.com/#certifications</loc>
-    <loc>https://www.tobechiduru.com/#contact</loc>
+  </url>
+  <url>
     <loc>https://www.tobechiduru.com/articles</loc>
   </url>
 </urlset>
