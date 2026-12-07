@@ -835,6 +835,7 @@ main {
 }
 
 .work-card__title,
+.professional-work-card__title,
 .work-card__description {
   display: -webkit-box;
   -webkit-box-orient: vertical;
@@ -848,6 +849,18 @@ main {
   font-size: clamp(1rem, 2.4vw, 1.25rem);
   line-height: 1.2;
 }
+
+.professional-work-card__title {
+  -webkit-line-clamp: 2;
+  /* min-height: 2.4em; */
+  font-family: var(--font-heading);
+  font-size: clamp(1rem, 2.4vw, 1.25rem);
+  line-height: 1.2;
+}
+
+/* .company-name{
+ 
+} */
 
 .work-card__description {
   -webkit-line-clamp: 3;

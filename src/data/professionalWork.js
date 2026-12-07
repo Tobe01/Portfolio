@@ -15,6 +15,7 @@ const professionalWork = [
     description:
       "Building and refining Qashr’s digital banking experience across iOS and Android, spanning secure login, branded app experiences, money transfers, beneficiary management, savings, bill payments and Snap to Pay.",
     coverImage: "",
+    companyName: "Qashr Technologies Nigeria Ltd",
     stack: ["React Native", "TypeScript", "REST APIs"],
     longDescription:
       "A cross-platform digital banking app bringing together everyday payments and financial services, including transfers, airtime and data purchases, utility bill payments, Snap Pay and referral rewards.",
@@ -44,6 +45,7 @@ const professionalWork = [
     description:
       "Driving frontend and mobile development for Qashr Business, creating a digital banking platform for businesses to manage payments, transfers, beneficiaries and day-to-day financial operations.",
     coverImage: "",
+    companyName: "Qashr Technologies Nigeria Ltd",
     stack: ["React Native", "Expo", "TypeScript"],
     longDescription:
       "A dedicated mobile banking product for business customers, with a frontend foundation for delivering business-focused financial workflows as the product evolves.",
@@ -69,6 +71,7 @@ const professionalWork = [
     description:
       "Contributing to the development of Glidaz, a social platform connecting aviation professionals and enthusiasts through community discussions, shared content, and industry learning resources.",
     coverImage: "",
+    companyName: "Softcity Group",
     stack: ["React Native", "TypeScript", "REST APIs"],
     longDescription:
       "A social platform for aviation professionals, students and enthusiasts, bringing together networking, aviation content, learning resources and community discussions.",
@@ -94,6 +97,7 @@ const professionalWork = [
     description:
       "Building and enhancing Qashr’s marketing website to showcase the platform, communicate its services and give prospective customers a clear path to explore Qashr.",
     coverImage: "",
+    companyName: "Qashr Technologies Nigeria Ltd",
     stack: ['Next.js', 'React', 'TypeScript'],
     longDescription:
       "Qashr’s public marketing website introduces the brand and its financial services, helping prospective customers understand the product and explore what Qashr offers.",

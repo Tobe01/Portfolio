@@ -19,7 +19,8 @@ function ProfessionalWorkCard({ item, onOpen }) {
       </div>
 
       <div className="work-card__body">
-        <h3 className="work-card__title">{item.name}</h3>
+        <h3 className="professional-work-card__title">{item.name}</h3>
+        <p className="company-name">{item.companyName}</p>
         <p className="work-card__description">{item.description}</p>
         <button
           aria-label={`Open project details for ${item.name}`}
