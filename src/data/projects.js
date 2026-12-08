@@ -24,8 +24,8 @@ const projects = [
       "Structuring the frontend to reflect real-world POS workflows instead of simple CRUD patterns",
     ],
     ctas: [
-      { label: 'Live Website', url: 'https://example.com/live' }, 
-      { label: 'GitHub', url: 'https://example.com/github' },
+      { label: 'Live Website', url: '' }, 
+      { label: 'GitHub', url: '' },
     ],
   },
   {
@@ -58,8 +58,8 @@ const projects = [
       "Managing loading, empty, and error states cleanly across data-driven UI while keeping UX snappy.",
     ],
     ctas: [
-      { label: 'Live Website', url: 'https://example.com/live' }, 
-      { label: 'GitHub', url: 'https://example.com/github' },
+      { label: 'Live Website', url: '' }, 
+      { label: 'GitHub', url: '' },
     ],
   },
   {
@@ -90,8 +90,8 @@ const projects = [
       "Keeping UI feedback reliable across actions while avoiding duplicated toasts and inconsistent states.",
     ],
     ctas: [
-      { label: 'Live Website', url: 'https://example.com/live' }, 
-      { label: 'GitHub', url: 'https://example.com/github' },
+      { label: 'Live Website', url: '' }, 
+      { label: 'GitHub', url: '' },
     ],
   },
   {
@@ -130,8 +130,8 @@ const projects = [
       "Handling authentication states and protected routes without creating brittle navigation edge cases.",
     ],
     ctas: [
-      { label: 'Live Website', url: 'https://example.com/live' }, 
-      { label: 'GitHub', url: 'https://example.com/github' },
+      { label: 'Live Website', url: '' }, 
+      { label: 'GitHub', url: '' },
     ],
   },
 ];

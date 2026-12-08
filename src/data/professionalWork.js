@@ -35,8 +35,8 @@ const professionalWork = [
       "Integrating feature-level work into a live app while preserving the usability of established banking journeys.",
     ],
     ctas: [
-      { label: "App Store", url: "https://example.com/app-store" },
-      { label: "Play Store", url: "https://example.com/play-store" },
+      { label: "App Store", url: "https://apps.apple.com/us/app/qashr/id6781721871" },
+      { label: "Play Store", url: "https://play.google.com/store/apps/details?id=com.qashr.mobile&pcampaignid=web_share" },
     ],
   },
   {
@@ -61,8 +61,8 @@ const professionalWork = [
       "Creating a frontend foundation that can support future business features and workflows.",
     ],
     ctas: [
-      { label: "App Store", url: "https://example.com/app-store" },
-      { label: "Play Store", url: "https://example.com/play-store" },
+      { label: "App Store", url: "" },
+      { label: "Play Store", url: "" },
     ],
   },
   {
@@ -87,8 +87,8 @@ const professionalWork = [
       "Bringing networking, learning resources and community content together in a cohesive mobile experience.",
     ],
     ctas: [
-      { label: "App Store", url: "https://example.com/app-store" },
-      { label: "Play Store", url: "https://example.com/play-store" },
+      { label: "App Store", url: "" },
+      { label: "Play Store", url: "" },
     ],
   },
   {
@@ -112,7 +112,7 @@ const professionalWork = [
       "Translating Qashr’s product offering into a clear, cohesive public-facing web experience.",
       "Integrating customer-support access while maintaining a consistent website experience.",
     ],
-    ctas: [{ label: "Live Website", url: "https://example.com/live" }],
+    ctas: [{ label: "Live Website", url: "https://qashr.com/" }],
   },
 ];
 
