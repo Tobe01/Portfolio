@@ -31,16 +31,11 @@
     />
     <script>
       try {
-        const savedTheme = localStorage.getItem('portfolio-theme')
-        const initialTheme =
-          savedTheme === 'light' || savedTheme === 'dark'
-            ? savedTheme
-            : window.matchMedia('(prefers-color-scheme: dark)').matches
-              ? 'dark'
-              : 'light'
-        document.documentElement.dataset.theme = initialTheme
+        const savedTheme = sessionStorage.getItem("portfolio-theme");
+        document.documentElement.dataset.theme =
+          savedTheme === "light" ? "light" : "dark";
       } catch {
-        document.documentElement.dataset.theme = 'dark'
+        document.documentElement.dataset.theme = "dark";
       }
     </script>
     <style>
@@ -61,7 +56,7 @@
         place-items: center;
         background-color: var(--color-bg) !important;
         color: var(--color-text, #f5f5f5);
-        font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+        font-family: "Bricolage Grotesque", system-ui, sans-serif;
         transform: translateY(0);
         transition: transform 720ms cubic-bezier(0.76, 0, 0.24, 1);
         will-change: transform;
@@ -75,14 +70,19 @@
       }
       #app-loader__name {
         margin: 0;
-        font: 500 clamp(1.15rem, 3.5vw, 1.5rem)/1.2 'Bricolage Grotesque',
-          system-ui, sans-serif;
+        font:
+          500 clamp(1.15rem, 3.5vw, 1.5rem)/1.2 "Bricolage Grotesque",
+          system-ui,
+          sans-serif;
         letter-spacing: -0.035em;
       }
       #app-loader__label {
         margin: 0.35rem 0 0;
         color: var(--color-text-muted, #b6b6b6);
-        font: 600 0.7rem/1.2 'Bricolage Grotesque', system-ui, sans-serif;
+        font:
+          600 0.7rem/1.2 "Bricolage Grotesque",
+          system-ui,
+          sans-serif;
         letter-spacing: 0.2em;
       }
       #app-loader__track {
@@ -118,12 +118,20 @@
         visibility: visible;
         opacity: 1;
         transform: translateY(0);
-        transition: opacity 680ms ease 100ms, transform 680ms cubic-bezier(0.22, 1, 0.36, 1);
+        transition:
+          opacity 680ms ease 100ms,
+          transform 680ms cubic-bezier(0.22, 1, 0.36, 1);
       }
       @keyframes loader-progress {
-        0% { width: 0; }
-        20% { width: 72%; }
-        100% { width: 92%; }
+        0% {
+          width: 0;
+        }
+        20% {
+          width: 72%;
+        }
+        100% {
+          width: 92%;
+        }
       }
       @media (prefers-reduced-motion: reduce) {
         #app-loader,
@@ -144,11 +152,17 @@
     </style>
   </head>
   <body>
-    <div id="app-loader" role="status" aria-label="Loading Tobechi Duru portfolio">
+    <div
+      id="app-loader"
+      role="status"
+      aria-label="Loading Tobechi Duru portfolio"
+    >
       <div id="app-loader__content">
         <p id="app-loader__name">Tobechi Duru</p>
         <p id="app-loader__label">PORTFOLIO</p>
-        <div id="app-loader__track" aria-hidden="true"><div id="app-loader__progress"></div></div>
+        <div id="app-loader__track" aria-hidden="true">
+          <div id="app-loader__progress"></div>
+        </div>
       </div>
     </div>
     <div id="root" inert></div>

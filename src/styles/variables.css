@@ -6,9 +6,9 @@
   --color-surface: #f3f4ef;
   --color-surface-elevated: #fbfcf9;
   --color-ink: #171717;
-  --color-heading: #82807c;
-  --color-text: #757575;
-  --color-text-muted: #757575;
+  --color-heading: #171717;
+  --color-text: #171717;
+  --color-text-muted: #666666;
   --color-border: #e2e3dc;
   --color-border-subtle: #ecede7;
   --color-overlay: rgba(0, 0, 0, 0.68);
@@ -42,7 +42,7 @@
   --transition-base: 280ms ease;
 }
 
-[data-theme='dark'] {
+[data-theme="dark"] {
   color-scheme: dark;
   --color-bg: #000000;
   --color-bg-soft: #0a0a0a;
