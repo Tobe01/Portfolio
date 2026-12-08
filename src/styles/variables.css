@@ -42,7 +42,7 @@
   --transition-base: 280ms ease;
 }
 
-[data-theme='dark'] {
+[data-theme='light'] {
   color-scheme: light;
   --color-bg: #fafbf8;
   --color-bg-soft: #eeefe9;
