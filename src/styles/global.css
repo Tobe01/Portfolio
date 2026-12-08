@@ -27,7 +27,7 @@ html {
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background-color: var(--color-text);
+  background-color: var(--color-ink);
 }
 
 @media (forced-colors: active) {
@@ -71,6 +71,7 @@ h4,
 h5,
 h6 {
   margin: 0;
+  color: var(--color-heading);
   line-height: 1.15;
 }
 
@@ -95,7 +96,7 @@ ol {
   z-index: 300;
   padding: 0.65rem 1rem;
   border-radius: var(--radius-sm);
-  background-color: var(--color-text);
+  background-color: var(--color-ink);
   color: var(--color-bg);
   text-decoration: none;
   transition: top var(--transition-fast);

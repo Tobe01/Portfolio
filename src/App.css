@@ -305,13 +305,13 @@ main {
 }
 
 .button--primary {
-  background: var(--color-text);
+  background: var(--color-ink);
   color: var(--color-bg);
   border: 0;
 }
 
 .button--primary:hover {
-  background: color-mix(in srgb, var(--color-text) 88%, var(--color-bg));
+  background: color-mix(in srgb, var(--color-ink) 88%, var(--color-bg));
 }
 
 .button--secondary {
@@ -896,7 +896,7 @@ main {
 }
 
 .work-card__details:focus-visible::after {
-  outline: 1px solid var(--color-text);
+  outline: 1px solid var(--color-focus);
   outline-offset: 4px;
   border-radius: var(--radius-xl);
 }
