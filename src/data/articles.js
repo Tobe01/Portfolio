@@ -1,55 +1,48 @@
-import caching from '../../public/images/articles/caching-api.webp';
-import fintech from '../../public/images/articles/fintech.webp';
-import ratelimit from '../../public/images/articles/ratelimit.webp';
-import restapi from '../../public/images/articles/rest-api.webp';
-import rss from '../../public/images/articles/rss.webp';
-
 const articles = [
   {
-    id: 'article-04',
-    title: 'Building a Simple REST API with Node.js and Express',
-    summary:
-      'A beginner-friendly guide to creating and testing a RESTful API for everyday use',
-    coverImage: restapi,
-    url: 'https://tobechiduru.hashnode.dev/building-a-simple-rest-api-with-nodejs-and-express',
-    publishedDate: '2025-08-14',
+    id: "article-01",
+    title: "Engineering a Bank Transfer Flow in React Native",
+    summary: "API Integration, Account Verification and Beneficiary Management",
+    url: "https://tobechiduru.hashnode.dev/engineering-a-bank-transfer-flow-in-react-native",
+    publishedDate: "2026-12-28",
   },
   {
-    id: 'article-03',
-    title: 'Caching API Responses in Node.js with Redis',
-    summary:
-      'Improving performance and reducing load with a simple caching layer',
-    coverImage: caching,
-    url: 'https://tobechiduru.hashnode.dev/caching-api-responses-in-nodejs-with-redis',
-    publishedDate: '2025-08-20',
+    id: "article-02",
+    title: "Building Snap to Pay in React Native",
+    summary: "Using OCR to Extract and Autofill Bank Details",
+    url: "https://tobechiduru.hashnode.dev/building-snap-to-pay-in-react-native",
+    publishedDate: "2026-12-29",
   },
   {
-    id: 'article-05',
-    title: 'Building a Lightweight API Rate Limiter in Node.js Without External Libraries',
+    id: "article-03",
+    title: "Building a Simple REST API with Node.js and Express",
     summary:
-      'Preventing abuse in your APIs with just built-in JavaScript features',
-    coverImage: ratelimit,
-    url: 'https://tobechiduru.hashnode.dev/building-a-lightweight-api-rate-limiter-in-nodejs-without-external-libraries',
-    publishedDate: '2025-08-11',
+      "A beginner-friendly guide to creating and testing a RESTful API for everyday use.",
+    url: "https://tobechiduru.hashnode.dev/building-a-simple-rest-api-with-nodejs-and-express",
+    publishedDate: "2025-08-13",
   },
   {
-    id: 'article-02',
-    title: 'Turning any RSS feed into a fast JSON API on Vercel',
-    summary:
-      'Practical HTTP caching with ETag and conditional requests for real-world performance',
-    coverImage: rss,
-    url: 'https://tobechiduru.hashnode.dev/turning-any-rss-feed-into-a-fast-json-api-on-vercel',
-    publishedDate: '2025-08-26',
+    id: "article-04",
+    title:
+      "Building and Shipping Airtime, Data and Utility Bill Payments in React Native",
+    summary: "From UI Design to Live APIs",
+    url: "https://tobechiduru.hashnode.dev/building-and-shipping-airtime-data-and-utility-bill-payments-in-react-native",
+    publishedDate: "2026-12-27",
   },
   {
-    id: 'article-01',
-    title: 'Building a Simple Fintech Dashboard with JavaScript and LocalStorage',
-    summary:
-      'From concept to implementation using vanilla JavaScript',
-    coverImage: fintech,
-    url: 'https://tobechiduru.hashnode.dev/building-a-simple-fintech-dashboard-with-javascript-and-localstorage',
-    publishedDate: '2025-09-04',
+    id: "article-05",
+    title: "Building a Production Referral and Rewards System in React Native",
+    summary: "Deep Linking, API Integration and Wallet Transfers",
+    url: "https://tobechiduru.hashnode.dev/building-a-production-referral-and-rewards-system-in-react-native",
+    publishedDate: "2026-12-28",
   },
-]
+  {
+    id: "article-06",
+    title: "Building Eight Responsive Transactional Emails for a FinTech App",
+    summary: "The Challenges Behind Production-Ready Email",
+    url: "https://tobechiduru.hashnode.dev/building-eight-responsive-transactional-emails-for-a-fintech-app",
+    publishedDate: "2026-12-26",
+  },
+];
 
-export default articles
+export default articles;
